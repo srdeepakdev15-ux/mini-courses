@@ -27,6 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <SiteHeader />
         {children}
+        <footer className="border-t border-zinc-200 bg-white py-6 text-center text-sm text-zinc-500">
+          Built by Deepak while learning
+        </footer>
       </body>
     </html>
   );
