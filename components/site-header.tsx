@@ -1,3 +1,4 @@
+import { io } from "next/cache";
 import Link from "next/link";
 import { Suspense } from "react";
 import { logOut } from "@/app/login/actions";
@@ -5,6 +6,9 @@ import { createSupabaseServerClient } from "@/lib/supabase-server";
 
 // Reads the auth cookies, so it renders per request inside <Suspense>.
 async function UserMenu() {
+  // getClaims() checks token expiry with Date.now(), so this must run at
+  // request time, never during prerendering.
+  await io();
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase.auth.getClaims();
   const email = data?.claims?.email as string | undefined;
